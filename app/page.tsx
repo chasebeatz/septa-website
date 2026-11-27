@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HomeHero from "@/components/HomeHero";
+import Marquee from "@/components/Marquee";
 
 export const metadata: Metadata = {
   title: "Automate conversations. Build what’s next. | Septa",
@@ -12,55 +14,54 @@ export default function HomePage() {
     <>
       <div className="wrap">
         <div className="hero" id="home">
-          <div>
-            <div className="eyebrow">Ideas into impact</div>
-            <h1 id="hero-title">
-              Big ambitions.
-              <br />
-              Intelligent solutions.
-              <br />
-              <em>Built together.</em>
-            </h1>
-            <p id="hero-description">
-              From your first idea to your next breakthrough. Build intelligent
-              products, automate customer conversations, and find the talent to
-              bring your vision to life.
-            </p>
-            <div className="actions">
-              <Link className="btn" id="hero-primary" href="/contact">
-                Build with us <span>↗</span>
-              </Link>
-              <Link className="btn outline" href="/services">
-                Explore our expertise <span>↓</span>
-              </Link>
-            </div>
-            <div className="hero-foot">
-              HUMAN CREATIVITY. &nbsp; TECHNOLOGY WITHOUT LIMITS.
-            </div>
-          </div>
+          <HomeHero />
           <div
             className="art"
             role="img"
             aria-label="An abstract green digital planet surrounded by orbital rings"
           >
+            <div className="halo"></div>
             <div className="orb"></div>
-            <div className="ring"></div>
-            <div className="ring two"></div>
+            <div className="ring">
+              <i className="satellite" />
+            </div>
+            <div className="ring two">
+              <i className="satellite" />
+            </div>
+            <div className="ring three"></div>
+            <div className="stars">
+              {Array.from({ length: 14 }, (_, i) => (
+                <i
+                  key={i}
+                  style={
+                    {
+                      "--i": i,
+                      top: `${8 + ((i * 37) % 84)}%`,
+                      left: `${6 + ((i * 53) % 88)}%`,
+                    } as React.CSSProperties
+                  }
+                />
+              ))}
+            </div>
             <div className="tag t1">✧ &nbsp; INTELLIGENCE, APPLIED.</div>
             <div className="tag t2">↗ &nbsp; YOUR NEXT CHAPTER</div>
             <span className="cross">✳</span>
             <small>IMAGINE / ENGINEER / EVOLVE</small>
           </div>
         </div>
-        <div className="ticker">
-          <span>ONE PARTNER. MORE POSSIBILITIES.</span>
-          <b>AI-powered conversations</b>
-          <span>✦</span>
-          <b>Intelligent products</b>
-          <span>✦</span>
-          <b>Exceptional talent</b>
-        </div>
       </div>
+      <Marquee className="ticker" speed={36}>
+        <span>ONE PARTNER. MORE POSSIBILITIES.</span>
+        <span className="spark">✦</span>
+        <b>AI-powered conversations</b>
+        <span className="spark">✦</span>
+        <b>Intelligent products</b>
+        <span className="spark">✦</span>
+        <b>Exceptional talent</b>
+        <span className="spark">✦</span>
+        <b>Workflow automation</b>
+        <span className="spark">✦</span>
+      </Marquee>
       <section className="light">
         <div className="wrap">
           <div className="eyebrow">The Septa advantage</div>
@@ -197,20 +198,20 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      <section>
+      <section className="partners-section">
         <div className="wrap">
           <div className="eyebrow">Our partners</div>
           <h2>Better, together.</h2>
-          <div className="partners">
-            <span>Enyata</span>
-            <span>Chinat Group</span>
-            <span>Halogen Group</span>
-            <span>MTN</span>
-            <span>Preppod</span>
-            <span>Atos</span>
-            <span>Blusalt</span>
-          </div>
         </div>
+        <Marquee className="partners" speed={30} reverse>
+          <span>Enyata</span>
+          <span>Chinat Group</span>
+          <span>Halogen Group</span>
+          <span>MTN</span>
+          <span>Preppod</span>
+          <span>Atos</span>
+          <span>Blusalt</span>
+        </Marquee>
       </section>
       <section>
         <div className="wrap">

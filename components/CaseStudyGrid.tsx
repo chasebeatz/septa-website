@@ -59,6 +59,8 @@ const caseStudies = [
 export default function CaseStudyGrid() {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
 
+  const visible = caseStudies.filter((s) => active === "All" || s.category === active);
+
   return (
     <>
       <div className="filter" role="group" aria-label="Filter case studies">
@@ -72,19 +74,17 @@ export default function CaseStudyGrid() {
           </button>
         ))}
       </div>
-      <div className="grid">
-        {caseStudies.map((study) => (
+      {/* Re-keyed on change so the matching cards animate back in. */}
+      <div className="grid filtered" key={active}>
+        {visible.map((study, i) => (
           <article
             key={study.href}
             className="card"
             data-category={study.category}
-            hidden={active !== "All" && study.category !== active}
+            style={{ "--i": i } as React.CSSProperties}
           >
-            <div
-              className={study.alt ? "case-visual alt" : "case-visual"}
-              aria-hidden="true"
-            >
-              {study.visual}
+            <div className={study.alt ? "case-visual alt" : "case-visual"} aria-hidden="true">
+              <span>{study.visual}</span>
             </div>
             <p className="sample">{study.category}</p>
             <h3>{study.title}</h3>
